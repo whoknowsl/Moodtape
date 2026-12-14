@@ -13,7 +13,7 @@ CREATE TABLE playlist (
 )
 --CREATE TABLE TRACK
 CREATE TABLE track (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id INT durationAUTO_INCREMENT PRIMARY KEY,
     playlist_id INT NOT NULL,
     title VARCHAR(255) NOT NULL,
     artist VARCHAR(255) NOT NULL,
@@ -24,3 +24,7 @@ CREATE TABLE track (
     date_add TIMESTAMP  DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY  (playlist_id)  REFERENCES playlist(id) ON DELETE CASCADE
 )
+ALTER  TABLE playlist MODIFY playlist_type  BOOL DEFAULT TRUE
+ALTER  TABLE track MODIFY genre VARCHAR(255) NOT NULL
+ALTER TABLE track MODIFY number_of_listen INT CHECK (number_of_listen >0)
+ALTER TABLE track MODIFY duration INT NOT NULL CHECK(duration>0)
