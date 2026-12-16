@@ -101,7 +101,14 @@
         GROUP BY genre
         HAVING  num_of_gener >= 3;
     -- As a member of the team, I want to know the number of tracks in each playlist.
-        SELECT 
+        SELECT playlist_id , COUNT(playlist_id) AS number_of_tracks_in_playlist
+        FROM track
+        GROUP BY playlist_id;
+    -- As a member of the team, I want to see playlists of at least 5 tracks.
+        SELECT playlist_id , COUNT(playlist_id) AS number_of_tracks_in_playlist
+        FROM track
+        GROUP BY playlist_id
+        HAVING  number_of_tracks_in_playlist >= 5;
 -- Bonus—bonus_jointures.sql
     -- As a user, I want to know the total duration of each playlist, along with its name.
         SELECT playlist.name ,track.playlist_id, SUM(track.duration) AS total_duration_playlist
@@ -110,8 +117,14 @@
         ON track.playlist_id = playlist.id
         GROUP BY playlist_id;
     -- As a member of the team, I want to see empty playlists.
-        SELECT playlist.name
+        SELECT playlist.name,track.id
         FROM playlist
         LEFT JOIN track  
         ON track.playlist_id = playlist.id
-        WHERE track.playlist_id = NULL;
+        WHERE track.id IS NULL;
+    -- As a member of the team, I want to know the number of tracks per mood.
+        SELECT playlist.mood,COUNT(track.playlist_id) AS total_num_per_mood
+        FROM playlist
+        JOIN track 
+        ON track.playlist_id = playlist.id
+        GROUP BY track.playlist_id;
