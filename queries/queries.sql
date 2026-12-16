@@ -15,7 +15,7 @@
     -- As a user, I want to see Rap tracks.
         SELECT * 
         FROM track
-        WHERE genre = "Rap"
+        WHERE genre = "Rap";
     -- As a user, I want to see the tracks of a specific artist.
         SELECT * 
         FROM track
@@ -50,12 +50,12 @@
     -- As a user, I want to see the Top 5 most listened-to tracks.
         SELECT *
         FROM track
-        ORDER BY number_of_listen DESC;
+        ORDER BY number_of_listen DESC
         LIMIT 5;
     -- As a user, I want to see the 3 shortest pieces.
         SELECT *
         FROM track
-        ORDER BY duration ASC;
+        ORDER BY duration ASC
         LIMIT 3;
     -- As a user, I want to see the tracks sorted by genre, then by title.
         SELECT *
@@ -89,7 +89,7 @@
     -- As a member of the team, I want to know the number of tracks per genre.
         SELECT genre, COUNT(genre) AS total_num_genre
         FROM track
-        GROUP BY gener;
+        GROUP BY genre;
     -- As a member of the team, I want to know the listenership by artist, from most to least listened to.
         SELECT artist, SUM(duration) AS num_listening_time
         FROM track
@@ -117,7 +117,7 @@
         ON track.playlist_id = playlist.id
         GROUP BY playlist_id;
     -- As a member of the team, I want to see empty playlists.
-        SELECT playlist.name,track.id
+        SELECT playlist.id ,playlist.name,track.id
         FROM playlist
         LEFT JOIN track  
         ON track.playlist_id = playlist.id
